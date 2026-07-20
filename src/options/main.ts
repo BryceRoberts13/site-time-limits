@@ -16,7 +16,7 @@ async function render(): Promise<void> {
   list.replaceChildren(
     ...rules.map((rule) => {
       const item = document.createElement("li");
-      item.textContent = `${rule.name} — ${rule.limitMinutes} min`;
+      item.textContent = rule.name;
       return item;
     }),
   );
