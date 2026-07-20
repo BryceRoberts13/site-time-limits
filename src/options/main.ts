@@ -1,25 +1,30 @@
 import { getRules } from "../shared/storage";
+import { bindRulesList, renderRulesList } from "./rules-list";
 
-async function render(): Promise<void> {
-  const rules = await getRules();
-  const empty = document.getElementById("empty-state");
-  const list = document.getElementById("rules-list");
-  if (!empty || !list) return;
+const pageError = document.getElementById("page-error");
 
-  if (rules.length === 0) {
-    empty.hidden = false;
-    list.replaceChildren();
-    return;
-  }
-
-  empty.hidden = true;
-  list.replaceChildren(
-    ...rules.map((rule) => {
-      const item = document.createElement("li");
-      item.textContent = rule.name;
-      return item;
-    }),
-  );
+function showError(message: string): void {
+  if (!pageError) return;
+  pageError.hidden = !message;
+  pageError.textContent = message;
 }
 
-void render();
+async function refresh(): Promise<void> {
+  try {
+    const rules = await getRules();
+    renderRulesList(rules);
+    showError("");
+  } catch (err) {
+    showError(err instanceof Error ? err.message : "Failed to load rules");
+  }
+}
+
+bindRulesList({ onError: showError, refresh });
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.settings) {
+    void refresh();
+  }
+});
+
+void refresh();
