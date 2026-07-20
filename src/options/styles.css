@@ -31,7 +31,7 @@ body {
 }
 
 main {
-  max-width: 42rem;
+  max-width: 48rem;
   margin: 0 auto;
   padding: 2.5rem 1.25rem 4rem;
 }
@@ -46,19 +46,6 @@ h1 {
   margin: 0 0 2rem;
   color: var(--muted);
   line-height: 1.5;
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-h2 {
-  margin: 0;
-  font-size: 1.1rem;
 }
 
 button {
@@ -86,8 +73,154 @@ button:disabled {
   background: var(--card);
 }
 
-#rules-list {
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.page-error,
+.form-error {
+  color: #b42318;
+  background: color-mix(in srgb, #b42318 12%, var(--card));
+  border: 1px solid color-mix(in srgb, #b42318 35%, var(--border));
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.rules-list {
   list-style: none;
   margin: 0;
   padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.rule-card {
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.rule-card:last-child {
+  border-bottom: none;
+}
+
+.rule-card.disabled {
+  opacity: 0.65;
+}
+
+.rule-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.rule-meta {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--fg);
+  line-height: 1.45;
+}
+
+.rule-meta dt {
+  font-weight: 600;
+  display: run-in;
+}
+
+.rule-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+.rule-actions .btn-edit {
+  color: var(--accent);
+}
+
+.rule-actions .btn-delete {
+  background: #b42318;
+  border-color: #b42318;
+  color: #fff;
+}
+
+dialog {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--fg);
+  padding: 0;
+  max-width: min(40rem, calc(100vw - 2rem));
+  width: 100%;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+#rule-form {
+  padding: 1.25rem 1.35rem 1.35rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field input[type="text"],
+.field input[type="url"],
+.field input[type="number"],
+.field input[type="time"] {
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.checkbox-field {
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.day-row {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.day-row h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+.window-row,
+.pattern-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin-top: 0.35rem;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.form-hint,
+.field-help {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
 }

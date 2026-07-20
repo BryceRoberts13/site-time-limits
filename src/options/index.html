@@ -3,28 +3,81 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Site Time Limits</title>
+    <title>Manage Rules — Site Time Limits</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <main>
-      <h1>Site Time Limits</h1>
-      <p class="lede">
-        Define rules that cap how long you can spend on a set of sites on given
-        days. When a limit is exceeded, those sites redirect to your chosen URL.
-      </p>
-
-      <section id="rules-section">
-        <div class="section-header">
-          <h2>Rules</h2>
-          <button type="button" id="add-rule" disabled>Add rule</button>
-        </div>
-        <p id="empty-state" class="empty">
-          No rules yet. Rule editing will land in the next implementation pass.
+      <header class="page-header">
+        <h1>Site Time Limits</h1>
+        <p class="lede">
+          Manage rules that restrict site sets and redirect when access is blocked
+          or a daily limit is used up.
         </p>
-        <ul id="rules-list"></ul>
+      </header>
+
+      <p id="page-error" class="page-error" hidden></p>
+
+      <div id="toolbar" class="toolbar" role="toolbar" aria-label="Rule actions">
+        <button type="button" id="btn-create">Create new rule</button>
+        <button type="button" id="btn-import" data-stub="Import">Import</button>
+        <button type="button" id="btn-export" data-stub="Export">Export</button>
+        <button type="button" id="btn-organize" data-stub="Organize">Organize</button>
+        <button type="button" id="btn-help" data-stub="Help">Help</button>
+      </div>
+
+      <section id="rules-section" aria-label="Rules">
+        <div id="empty-state" class="empty" hidden>
+          <p>No rules yet.</p>
+          <button type="button" id="btn-empty-create">Create new rule</button>
+        </div>
+        <ul id="rules-list" class="rules-list"></ul>
       </section>
     </main>
+
+    <dialog id="rule-dialog">
+      <form id="rule-form" method="dialog" novalidate>
+        <h2 id="dialog-title">Create rule</h2>
+        <p class="form-hint">
+          With no schedule, matching sites always redirect. Add per-day limits
+          and/or time windows to allow access.
+        </p>
+        <p id="form-error" class="form-error" hidden></p>
+
+        <label class="field">
+          <span>Name</span>
+          <input id="field-name" name="name" type="text" required autocomplete="off" />
+        </label>
+
+        <fieldset class="field">
+          <legend>URL patterns</legend>
+          <p class="field-help">Use <code>*</code> as a wildcard, e.g. <code>https://www.youtube.com/*</code></p>
+          <div id="patterns-list"></div>
+          <button type="button" id="btn-add-pattern">Add pattern</button>
+        </fieldset>
+
+        <label class="field">
+          <span>Redirect URL</span>
+          <input id="field-redirect" name="redirectUrl" type="url" required placeholder="https://" />
+        </label>
+
+        <fieldset class="field">
+          <legend>Weekly schedule</legend>
+          <div id="schedule-list"></div>
+        </fieldset>
+
+        <label class="field checkbox-field">
+          <input id="field-enabled" name="enabled" type="checkbox" checked />
+          <span>Enabled</span>
+        </label>
+
+        <div class="dialog-actions">
+          <button type="button" id="btn-cancel" value="cancel">Cancel</button>
+          <button type="submit" id="btn-save">Save</button>
+        </div>
+      </form>
+    </dialog>
+
     <script type="module" src="./main.ts"></script>
   </body>
 </html>
