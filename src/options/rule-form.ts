@@ -162,20 +162,20 @@ function getWindowValues(container: HTMLElement): TimeWindow[] {
 
 function renderWindowRows(container: HTMLElement, windows: TimeWindow[]): void {
   container.replaceChildren(
-    ...windows.map((window, index) => {
+    ...windows.map((timeWindow, index) => {
       const row = document.createElement("div");
       row.className = "window-row";
 
       const startInput = document.createElement("input");
       startInput.type = "time";
       startInput.className = "window-start-input";
-      startInput.value = window.start;
+      startInput.value = timeWindow.start;
       startInput.setAttribute("aria-label", "Window start time");
 
       const endInput = document.createElement("input");
       endInput.type = "time";
       endInput.className = "window-end-input";
-      endInput.value = window.end;
+      endInput.value = timeWindow.end;
       endInput.setAttribute("aria-label", "Window end time");
 
       const removeBtn = document.createElement("button");
