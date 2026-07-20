@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Site Time Limits</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Site Time Limits</h1>
+      <p class="lede">
+        Define rules that cap how long you can spend on a set of sites on given
+        days. When a limit is exceeded, those sites redirect to your chosen URL.
+      </p>
+
+      <section id="rules-section">
+        <div class="section-header">
+          <h2>Rules</h2>
+          <button type="button" id="add-rule" disabled>Add rule</button>
+        </div>
+        <p id="empty-state" class="empty">
+          No rules yet. Rule editing will land in the next implementation pass.
+        </p>
+        <ul id="rules-list"></ul>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

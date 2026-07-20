@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f4f1;
+  --fg: #1a1a1a;
+  --muted: #5c5c5c;
+  --border: #d4d0c8;
+  --card: #ffffff;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141414;
+    --fg: #f2f2f2;
+    --muted: #a0a0a0;
+    --border: #2e2e2e;
+    --card: #1c1c1c;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 220px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+main {
+  padding: 0.9rem 1rem 1rem;
+}
+
+h1 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+#status {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+button {
+  appearance: none;
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 6px;
+  padding: 0.45rem 0.7rem;
+  font: inherit;
+  cursor: pointer;
+}
